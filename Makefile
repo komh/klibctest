@@ -133,6 +133,7 @@ clean :
 	rm -f $(TEST_DEPS)
 	rm -f $(TEST_OBJS)
 	rm -f $(TEST_EXES)
+	rm -f $(addsuffix .log,$(TEST_EXES))
 	rm -f startup/heapvote.dll
 	rm -f misc/wl-1-dll.dll
 	rm -f misc/dllexp-1.dll
