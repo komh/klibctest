@@ -83,6 +83,13 @@ startup/heapvote-1.exe : LDFLAGS += -Zhigh-mem
 
 network/ioctl-1.exe: LDFLAGS += -L$(TCPIPV4LIBDIR)
 
+# Keep the DLL names within 8.3. The DLLs are loaded by dlopen(), so do not link
+# the test programs against them.
+network/dllterm%.dll : network/dllterm-%-dll.o
+	$(LD) -Zomf -Zdll $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+network/dllterm-1.exe : | network/dllterm1.dll
+
 misc/wl-1.exe: misc/wl-1.def misc/wl-1-dll.dll
 misc/wl-1.exe: LDFLAGS += -Zomf
 misc/wl-1.exe: EMXOMFLD_TYPE := WLINK
@@ -127,6 +134,7 @@ clean :
 	rm -f startup/heapvote.dll
 	rm -f misc/wl-1-dll.dll
 	rm -f misc/dllexp-1.dll
+	rm -f network/dllterm*.dll
 
 ifeq ($(filter %clean, $(MAKECMDGOALS)),)
 -include $(TEST_DEPS)
