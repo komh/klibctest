@@ -90,6 +90,7 @@ network/dllterm%.dll : network/dllterm-%-dll.o
 
 network/dllterm-1.exe : | network/dllterm1.dll
 network/dllterm-2.exe : | network/dllterm2.dll
+network/dllterm-3.exe : | network/dllterm3.dll
 
 misc/wl-1.exe: misc/wl-1.def misc/wl-1-dll.dll
 misc/wl-1.exe: LDFLAGS += -Zomf
